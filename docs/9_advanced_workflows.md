@@ -202,4 +202,4 @@ results_sig = results.filter("qval <= 0.05")
 cluster_labels = results_sig.cluster_labels(rank_by="q", label_mode="top_term")
 ```
 
-For the complete reproducible publication workflow, see `supp_fig_4.ipynb` in the `himalayas-publication` repository.
+For the complete reproducible publication workflow, see `supp_fig_5.ipynb` in the `himalayas-publication` repository.
