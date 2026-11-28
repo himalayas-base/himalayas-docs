@@ -17,7 +17,7 @@ Matrix(df: pd.DataFrame, *, axis: str = "rows")
 
 ## Expected Input Format
 
-For standard usage, provide a numeric DataFrame with labeled rows. Row labels define the matrix label universe used downstream.
+For standard usage, provide a finite numeric DataFrame with labeled rows. Row labels define the matrix label universe used downstream.
 
 | gene | GAA1 | GPI18 | RFA1 | COP1 | ... |
 | --- | --- | --- | --- | --- | --- |
@@ -94,7 +94,7 @@ matrix_df = stacked_df.pivot_table(
 labels = sorted(set(matrix_df.index).union(matrix_df.columns))
 DF = matrix_df.reindex(index=labels, columns=labels)
 
-# Choose how to handle missing row/col pairs for your data.
+# Fill absent pairs with zero only when they represent zero in your data.
 DF = DF.fillna(0.0)
 
 matrix = Matrix(DF)
@@ -105,8 +105,9 @@ matrix = Matrix(DF)
 - `Matrix must have at least one row and one column` if the DataFrame is empty.
 - `Matrix labels must be unique` if the index has duplicates.
 - `Matrix values must be numeric` if any entries are non-numeric.
+- `Matrix values must be finite` if any entries are NaN or positive/negative infinity.
 
 ## Notes
 
-- Missing values should be handled before creating `Matrix`.
+- Handle missing or infinite values before creating `Matrix`, using a method appropriate for your data. HiMaLAYAS does not impute values automatically.
 - Matrix symmetry and normalization are user-defined; HiMaLAYAS does not enforce them.
