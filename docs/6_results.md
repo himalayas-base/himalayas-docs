@@ -130,7 +130,8 @@ Behavior details:
 - `score` is the statistic selected by `rank_by` (`pval` for `"p"`, `qval` for `"q"`).
 - Both `label_mode="top_term"` and `label_mode="compressed"` require the selected score column (`pval` for `rank_by="p"`, `qval` for `rank_by="q"`).
 - Representative-term selection is deterministic: selected score (`pval` or `qval`), then `pval` (if present), then lexical `term`.
-- In `label_mode="compressed"`, HiMaLAYAS uses NLTK normalization when available and falls back to regex tokenization otherwise.
+- In `label_mode="compressed"`, labels preserve casing and omit common linking words and annotation boilerplate such as "via", "involved", and "process". Significance-weighted words are also weighted by rarity across the full filtered annotation library when it has at least 30 terms. Selected words follow a representative term's order when rarity weighting contributes; filtering results retains the library context. Manually constructed results use distinct result terms unless `annotation_terms` is supplied.
+- NLTK provides tokenization and lemmatization when its resources are available. Missing NLTK or corpus data triggers basic tokenization and stopword removal without downloading resources.
 
 `Results.cluster_labels(...)` is an optional post hoc utility for inspection, export, or external workflows. You do not need to pass its output into `Plotter.plot_cluster_labels(...)` or `plot_dendrogram_condensed(...)`; both generate labels internally from the attached `Results`.
 With `label_mode="compressed"`, `Results.cluster_labels(...)` applies `max_words` during label generation (default `6` unless overridden). `Plotter.plot_cluster_labels(...)` applies additional Plotter-side truncation only when `max_words` is explicitly provided.

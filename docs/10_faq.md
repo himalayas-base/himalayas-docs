@@ -67,7 +67,7 @@ pip install "himalayas[speed]"
 
 ## Compressed labels differ across environments
 
-`Results.cluster_labels(label_mode="compressed")` uses NLTK tokenization and lemmatization when available and falls back to regex tokenization when NLTK resources are unavailable.
+`Results.cluster_labels(label_mode="compressed")` uses NLTK tokenization and lemmatization when available. If NLTK or its required corpus data is missing, labels use basic tokenization and stopword removal. HiMaLAYAS does not download NLTK resources automatically, so wording can differ across environments. Both paths preserve casing and omit common linking and annotation boilerplate words.
 
 Install the text extra to enable NLTK support:
 
