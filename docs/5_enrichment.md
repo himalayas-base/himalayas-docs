@@ -30,7 +30,7 @@ Analysis.enrich(
 
 ### Term-Size Filtering
 
-Without an explicit background, enrichment uses the visible annotation terms after matrix filtering. With an explicit background, `min_term_size` and `max_term_size` are reapplied to original source memberships intersected with that background. Supplying `background=matrix` therefore retains the same size-filtered terms as the default. A larger background can admit a term below the local minimum, or exclude one above the global maximum. Rebinding limits candidates to terms visible before that rebind while preserving their original memberships for global counts. These size limits are separate from `min_overlap`; overlap and FDR rules are unchanged.
+For a fresh matrix without an explicit background, enrichment uses the visible annotation terms after matrix filtering. With an inherited or explicit background, `min_term_size` and `max_term_size` are reapplied to original source memberships intersected with that background. Supplying `background=matrix` explicitly selects size filtering in the local analysis matrix. A larger background can admit a term below the local minimum, or exclude one above the global maximum. Rebinding limits candidates to terms visible before that rebind while preserving their original memberships for global counts. These size limits are separate from `min_overlap`; overlap and FDR rules are unchanged.
 
 ## `finalize`
 
@@ -88,7 +88,7 @@ See [Results and Filtering](6_results.md) for examples of filtering on q-values.
 
 ## Background Universe
 
-By default, the universe is the current matrix's row labels. A suitable universe represents the observations eligible for selection or measurement. For an assay, this may be all measured genes rather than only a selected subset. A full-genome background is available when all genes were eligible; it is not automatically a better choice. Background labels must contain every analysis label and use the same identifiers as the annotations.
+Fresh matrices use their current row labels as the default universe. Matrices created by `Results.subset(...)` or `Results.subset_clusters(...)` inherit the source analysis's effective universe, including a custom background. Omitted backgrounds and `background=None` use that inheritance; `background=zoom_matrix` explicitly selects the local zoom universe. Manual DataFrame slices wrapped in a new `Matrix` remain local by default. This replaces the previous local default for library-created zooms. A suitable universe represents the observations eligible for selection or measurement. For an assay, this may be all measured genes rather than only a selected subset. A full-genome background is available when all genes were eligible; it is not automatically a better choice. Background labels must contain every analysis label and use the same identifiers as the annotations.
 
 This self-contained example analyzes four genes from a six-gene measured universe. Only the background's row labels define the universe; its values are not used in the enrichment test.
 
@@ -114,7 +114,7 @@ results = analysis.results
 results_sig = results.filter("qval <= 0.05")
 ```
 
-For zooms of this analysis, keep passing `background=background` to retain the six-gene universe. For a full-matrix analysis using the default universe, save that original matrix and pass it explicitly on every zoom. See [Cluster Zoom Analysis](9_advanced_workflows.md#cluster-zoom-analysis) for single and nested zoom examples. Holding the universe fixed preserves N and each shared term's K; q-values can still change because the tested family changes.
+Library-created zooms of this analysis inherit the six-gene universe; passing `background=background` explicitly remains valid. Nested zooms retain the effective universe unless explicitly overridden. See [Cluster Zoom Analysis](9_advanced_workflows.md#cluster-zoom-analysis) for single and nested zoom examples. Holding the universe fixed preserves N and each shared term's K; q-values can still change because the tested family changes.
 
 ## Notes
 

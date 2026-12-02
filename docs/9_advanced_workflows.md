@@ -9,7 +9,7 @@ A common pattern is to zoom into one cluster, re-run clustering and enrichment, 
 1. Subset the results to one cluster (`results.subset(...)`) or multiple clusters (`results.subset_clusters(...)`).
 2. Rebind annotations to the subset matrix.
 3. Cut the subset dendrogram at a different threshold.
-4. Re-run enrichment with the original matrix as the background (see [Nested Zooms](#nested-zooms)).
+4. Re-run enrichment using the inherited background, or pass a background explicitly (see [Nested Zooms](#nested-zooms)).
 
 Repeat the analysis at different dendrogram cut thresholds to explore threshold-dependent enrichment.
 
@@ -50,8 +50,7 @@ def run_zoom_analysis(
     return zoom_matrix, zoom_results, zoom_results_sig
 ```
 
-**Why pass a `background`?** It keeps the enrichment universe fixed so zoomed p-values remain comparable to the full analysis.
-By default, subset reruns use the subset matrix as the local enrichment universe; pass the original matrix explicitly via `background` to anchor enrichment to the full universe.
+**Why pass a `background`?** The examples keep the choice explicit. Matrices created by `Results.subset(...)` or `Results.subset_clusters(...)` now inherit the source analysis's effective background, including a custom universe; omitted backgrounds and `background=None` use it. Pass `background=zoom_matrix` to request local enrichment. Fresh matrices and manual DataFrame slices remain local by default and require an explicit background to reuse a larger universe.
 q-values may still differ between master and subset reruns because FDR correction depends on the tested hypothesis family.
 
 ### Single-Cluster Example
@@ -118,7 +117,7 @@ Then plot with the same `Plotter` pipeline used above.
 
 ### Nested Zooms
 
-To zoom into a cluster of a zoomed result, keep passing the original matrix as `background`, not the matrix of the zoom you are leaving. A zoom's `results.matrix` holds only that zoom's labels, so using it as the background shrinks the universe at every level and p-values stop being comparable with the full analysis.
+Library-created nested zooms retain the effective original background automatically. The explicit `background=matrix` calls below remain valid and show the chosen universe. A zoom's `results.matrix` holds only that zoom's labels: explicitly passing it as a later background selects an intermediate universe, while passing the current `zoom_matrix` selects the local universe.
 
 The example below uses the yeast matrix with `linkage_method="ward"`, `linkage_metric="euclidean"`, `linkage_threshold=16`, `min_cluster_size=30`, and the default `optimal_ordering=False`, where cluster 3 has 52 genes. Cluster ids depend on `optimal_ordering`, so check `results.clusters.cluster_sizes` for your own run.
 
