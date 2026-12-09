@@ -1,6 +1,4 @@
-# Development tutorials use an immutable source snapshot with the 0.0.17 APIs.
-# After release, replace this source requirement with himalayas==0.0.17.
-himalayas @ git+https://github.com/himalayas-base/himalayas.git@1136f237ad94ed99045c719b665654a72c4e1940
+himalayas==0.0.17
 numpy
 pandas
 scipy

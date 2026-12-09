@@ -65,11 +65,9 @@ Open `quickstart.ipynb` or `quickstart_advanced.ipynb` in Jupyter. The kernel wo
 
 ### Tutorial dependency and HTML builds
 
-These development tutorials require the 0.0.17 APIs, including `drop_redundant`. Until 0.0.17 is published, `requirements.txt` installs the immutable source snapshot `f824e7f8447519ead93995742eb0aa0a7e483d32` instead of assuming an unpublished PyPI release exists. This snapshot includes the tutorial APIs and reviewed background and plotting fixes. Binder uses the same requirements. Remote launch links target the `v0.0.17` documentation branch and require that branch and the source commit to be available on GitHub.
+These tutorials use `himalayas==0.0.17`, pinned in `requirements.txt`. Binder uses the same requirements. Remote launch links target the `v0.0.17` documentation branch.
 
 For local development, first install the requirements above, then run `python -m pip install --no-deps -e ../himalayas` from the documentation repository root to use the sibling library checkout. Confirm the selected source with `python -c "import himalayas; print(himalayas.__version__, himalayas.__file__)"`.
-
-After the release is published, replace the source requirement with `himalayas==0.0.17` and rerun both notebooks before regenerating HTML. The published version must supply all tutorial APIs.
 
 From the documentation repository root, execute and save both notebooks with Jupyter (using the `notebooks/` working directory), then run:
 
