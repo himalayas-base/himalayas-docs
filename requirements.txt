@@ -1,6 +1,7 @@
-himalayas==0.0.16
+himalayas==0.0.17
 numpy
 pandas
 scipy
 matplotlib
 jupyter
+nbconvert

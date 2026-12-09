@@ -22,6 +22,10 @@ For development, use an editable install instead:
 pip install -e .
 ```
 
+## Development Tutorials
+
+The tutorials on the `v0.0.17` documentation branch use `himalayas==0.0.17`. Clone that branch and install its `requirements.txt`. Start Jupyter in `notebooks/` so the bundled data paths resolve. See the [repository instructions](https://github.com/himalayas-base/himalayas-docs/tree/v0.0.17#quickstart) for local source overrides and HTML regeneration.
+
 ## Verify Installation
 
 ```python
@@ -40,7 +44,7 @@ HiMaLAYAS works without optional dependencies. The packages below are optional a
 | Package | Purpose | Behavior if missing |
 | --- | --- | --- |
 | `fastcluster` (`speed` extra) | Faster hierarchical linkage when `optimal_ordering=False`. | Falls back to SciPy linkage. |
-| `nltk` (`text` extra) | Improved tokenization and lemmatization for `label_mode="compressed"`. | Falls back to regex-based tokenization. |
+| `nltk` (`text` extra) | Improved tokenization and lemmatization for `label_mode="compressed"`. | Falls back to basic tokenization and stopword removal if NLTK or its corpus data is missing; no automatic downloads. |
 
 Install optional packages as needed:
 

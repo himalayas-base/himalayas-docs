@@ -25,7 +25,7 @@ Browse selected HiMaLAYAS example outputs. These examples are illustrative docum
   </div>
   <div class="aux-gallery-item aux-gallery-item--light">
     <div class="aux-gallery-caption">
-      <strong>Yeast pan-transcriptome example.</strong> Yeast pan-transcriptome expression matrix.
+      <strong>Yeast pan-transcriptome example.</strong> Gene clusters annotated with GO Biological Process terms alongside expression levels across yeast isolates.
       <span class="aux-gallery-meta">Dataset: Caudal et al. (2024) · Annotation: GO BP (yeast)</span>
     </div>
     <a class="aux-gallery-link" href="../images/gallery/yeast_transcriptome.png" target="_blank" rel="noopener">
