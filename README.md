@@ -6,9 +6,11 @@
 
 This documentation describes Hierarchical Matrix Layout and Annotation Software (HiMaLAYAS), a framework for post hoc enrichment-based annotation and visualization of hierarchically clustered matrices. HiMaLAYAS treats dendrogram-defined clusters as statistical units, tests categorical annotations for enrichment, controls multiple testing, and renders significant annotations alongside clusters. It supports biological and non-biological domains.
 
+**[Open the HiMaLAYAS web app](https://himalayas.funcscape.org)** to explore your data without installing Python. Data are processed locally in your browser.
+
 - **Full Documentation**: [himalayas-base.github.io/himalayas-docs](https://himalayas-base.github.io/himalayas-docs)
 - **Figure Gallery**: [himalayas-base.github.io/himalayas-docs/11_figure_gallery](https://himalayas-base.github.io/himalayas-docs/11_figure_gallery/)
-- **Try in Browser (Binder)**:
+- **Notebook Tutorials (Binder)**:
   - Quickstart: [![Launch Quickstart in Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/himalayas-base/himalayas-docs/v0.0.17?filepath=notebooks/quickstart.ipynb)
   - Advanced Quickstart: [![Launch Advanced Quickstart in Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/himalayas-base/himalayas-docs/v0.0.17?filepath=notebooks/quickstart_advanced.ipynb)
 - **Source Code**: [github.com/himalayas-base/himalayas](https://github.com/himalayas-base/himalayas)
@@ -44,7 +46,7 @@ multiple testing, and renders significant annotations alongside clusters.
 
 Example inputs are bundled in `notebooks/data`: the [yeast matrix](notebooks/data/gi_pcc_sampled.tsv) and matching [GO BP annotations](notebooks/data/go_bp_name_to_orfs.json). Run the loading examples from `notebooks/`, where these files resolve as `data/...`. In this development checkout, the [basic quickstart](notebooks/quickstart.ipynb#Annotate-the-same-clusters-with-other-GO-categories) also compares BP, CC and MF on the same clusters using the bundled [CC](notebooks/data/go_cc_name_to_orfs.json) and [MF](notebooks/data/go_mf_name_to_orfs.json) mappings; see their [provenance](notebooks/data/go_cc_mf_provenance.md).
 
-**Try in Browser (Binder)**
+**Notebook Tutorials (Binder)**
 
 - [Launch Quickstart in Binder](https://mybinder.org/v2/gh/himalayas-base/himalayas-docs/v0.0.17?filepath=notebooks/quickstart.ipynb)
 - [Launch Advanced Quickstart in Binder](https://mybinder.org/v2/gh/himalayas-base/himalayas-docs/v0.0.17?filepath=notebooks/quickstart_advanced.ipynb)

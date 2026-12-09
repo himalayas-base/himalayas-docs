@@ -6,6 +6,7 @@ repo_url: https://github.com/himalayas-base/himalayas
 
 nav:
   - Home: index.md
+  - Web App: https://himalayas.funcscape.org
   - Getting Started:
       - Introduction: 0_introduction.md
       - Installation: 1_installation.md

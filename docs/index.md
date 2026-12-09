@@ -14,6 +14,12 @@
 
 This documentation walks through installation, workflows, and examples using HiMaLAYAS.
 
+## Try the Web App
+
+Explore your data without installing Python. Data are processed locally in your browser.
+
+[Open the HiMaLAYAS web app](https://himalayas.funcscape.org){ .md-button .md-button--primary }
+
 ## Start Here
 
 - [Introduction](0_introduction.md)
