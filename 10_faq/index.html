@@ -1127,6 +1127,72 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#my-bar-titles-do-not-appear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        My bar titles do not appear
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#i-get-plot_col_dendrogram-requires-analysisfinalizecol_clustertrue-col_dendrogramtrue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I get "plot_col_dendrogram() requires Analysis.finalize(col_cluster=True, col_dendrogram=True)"
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-column-dendrogram-or-column-bars-are-cut-off-or-crowded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The column dendrogram or column bars are cut off or crowded
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-legend-overlaps-the-colorbar-labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The legend overlaps the colorbar labels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results-differ-slightly-between-installs-on-tied-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results differ slightly between installs on tied data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-do-i-load-gene-sets-from-a-gmt-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How do I load gene sets from a GMT file?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1195,8 +1261,8 @@
 <h2 id="where-can-i-find-a-full-end-to-end-example">Where can I find a full end-to-end example?<a class="headerlink" href="#where-can-i-find-a-full-end-to-end-example" title="Permanent link">&para;</a></h2>
 <p>Use either notebook based on depth:</p>
 <ul>
-<li>Quickstart: <a href="../quickstart.html">HTML</a> | <a href="https://mybinder.org/v2/gh/himalayas-base/himalayas-docs/main?filepath=notebooks/quickstart.ipynb">Binder</a></li>
-<li>Advanced Quickstart: <a href="../quickstart_advanced.html">HTML</a> | <a href="https://mybinder.org/v2/gh/himalayas-base/himalayas-docs/main?filepath=notebooks/quickstart_advanced.ipynb">Binder</a></li>
+<li>Quickstart: <a href="../quickstart.html">HTML</a> | <a href="https://mybinder.org/v2/gh/himalayas-base/himalayas-docs/v0.0.17?filepath=notebooks/quickstart.ipynb">Binder</a></li>
+<li>Advanced Quickstart: <a href="../quickstart_advanced.html">HTML</a> | <a href="https://mybinder.org/v2/gh/himalayas-base/himalayas-docs/v0.0.17?filepath=notebooks/quickstart_advanced.ipynb">Binder</a></li>
 </ul>
 <h2 id="i-get-matrix-labels-must-be-unique">I get "Matrix labels must be unique"<a class="headerlink" href="#i-get-matrix-labels-must-be-unique" title="Permanent link">&para;</a></h2>
 <p>Your DataFrame index has duplicate labels. Ensure the row labels are unique before creating a <code>Matrix</code>.</p>
@@ -1237,7 +1303,7 @@ q-values can still differ because Benjamini-Hochberg FDR is applied over the hyp
 <div class="language-bash highlight"><pre><span></span><code><span id="__line-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;himalayas[speed]&quot;</span>
 </span></code></pre></div>
 <h2 id="compressed-labels-differ-across-environments">Compressed labels differ across environments<a class="headerlink" href="#compressed-labels-differ-across-environments" title="Permanent link">&para;</a></h2>
-<p><code>Results.cluster_labels(label_mode="compressed")</code> uses NLTK tokenization and lemmatization when available and falls back to regex tokenization when NLTK resources are unavailable.</p>
+<p><code>Results.cluster_labels(label_mode="compressed")</code> uses NLTK tokenization and lemmatization when available. If NLTK or its required corpus data is missing, labels use basic tokenization and stopword removal. HiMaLAYAS does not download NLTK resources automatically, so wording can differ across environments. Both paths preserve casing and omit common linking and annotation boilerplate words.</p>
 <p>Install the text extra to enable NLTK support:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__line-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;himalayas[text]&quot;</span>
 </span></code></pre></div>
@@ -1255,6 +1321,20 @@ q-values can still differ because Benjamini-Hochberg FDR is applied over the hyp
 <div class="language-python highlight"><pre><span></span><code><span id="__line-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">condensed</span> <span class="o">=</span> <span class="n">plot_dendrogram_condensed</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
 </span><span id="__line-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">condensed</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </span></code></pre></div>
+<h2 id="my-bar-titles-do-not-appear">My bar titles do not appear<a class="headerlink" href="#my-bar-titles-do-not-appear" title="Permanent link">&para;</a></h2>
+<p>Titles are drawn only when <code>plotter.plot_bar_labels(...)</code> is declared. Each bar supplies its text through <code>title=</code>, and <code>plot_bar_labels(...)</code> turns the titles on and sets their font, size, and offset. This applies to row bars (<code>plot_label_bar</code>) and column bars (<code>plot_col_label_bar</code>).</p>
+<h2 id="i-get-plot_col_dendrogram-requires-analysisfinalizecol_clustertrue-col_dendrogramtrue">I get "plot_col_dendrogram() requires Analysis.finalize(col_cluster=True, col_dendrogram=True)"<a class="headerlink" href="#i-get-plot_col_dendrogram-requires-analysisfinalizecol_clustertrue-col_dendrogramtrue" title="Permanent link">&para;</a></h2>
+<p>The column tree needs the column linkage, which is kept only on request. Finalize with both flags:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__line-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">analysis</span><span class="o">.</span><span class="n">finalize</span><span class="p">(</span><span class="n">col_cluster</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">col_dendrogram</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="the-column-dendrogram-or-column-bars-are-cut-off-or-crowded">The column dendrogram or column bars are cut off or crowded<a class="headerlink" href="#the-column-dendrogram-or-column-bars-are-cut-off-or-crowded" title="Permanent link">&para;</a></h2>
+<p>By default they sit in the empty space above the matrix, which fits the tree or one bar. For more, lower the top of the matrix and give the row dendrogram and label panel the same top. See <a href="../7_plotting/#plot_col_dendrogram"><code>plot_col_dendrogram</code></a>.</p>
+<h2 id="the-legend-overlaps-the-colorbar-labels">The legend overlaps the colorbar labels<a class="headerlink" href="#the-legend-overlaps-the-colorbar-labels" title="Permanent link">&para;</a></h2>
+<p>Colorbar labels hang below the colorbar strip. Raise <code>gap</code> in <code>plot_label_legends(...)</code>, for example <code>plot_label_legends(gap=0.045)</code>.</p>
+<h2 id="results-differ-slightly-between-installs-on-tied-data">Results differ slightly between installs on tied data<a class="headerlink" href="#results-differ-slightly-between-installs-on-tied-data" title="Permanent link">&para;</a></h2>
+<p>When distances tie exactly, as in 0/1 matrices, the merge order is not unique, and SciPy and <code>fastcluster</code> can break ties differently. Tree shape and cluster boundaries can then differ between installs. Continuous data rarely ties. Pin the same environment, or install the <code>speed</code> extra everywhere, when exact reproducibility matters.</p>
+<h2 id="how-do-i-load-gene-sets-from-a-gmt-file">How do I load gene sets from a GMT file?<a class="headerlink" href="#how-do-i-load-gene-sets-from-a-gmt-file" title="Permanent link">&para;</a></h2>
+<p>Use <code>Annotations.from_gmt("terms.gmt", matrix)</code>. See <a href="../3_annotation_input/#from_gmt">Annotation Input</a>.</p>
 <p>If you still have issues, open an issue in the repository with a minimal reproducible example.</p>
 
 

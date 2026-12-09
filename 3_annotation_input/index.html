@@ -611,6 +611,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#from_gmt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        from_gmt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#to_gmt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        to_gmt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#example-go-biological-process" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -626,6 +648,17 @@
     <span class="md-ellipsis">
       
         Example (Country to Sectors)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-gmt-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example (GMT File)
       
     </span>
   </a>
@@ -1213,7 +1246,7 @@
 </span><span id="__line-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>Each key is an annotation term, and each value is a list of matrix label IDs.
-Labels must match matrix row labels exactly.</p>
+Labels must match matrix row labels exactly. Terms can come from other GO categories, pathway memberships, protein complexes, cell-type markers, or experimental metadata; the input remains a term-to-label mapping. The <a href="../quickstart.html#Annotate-the-same-clusters-with-other-GO-categories">basic quickstart comparison</a> applies BP, CC and MF to the same yeast clusters.</p>
 <h2 id="common-attributes">Common Attributes<a class="headerlink" href="#common-attributes" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1237,8 +1270,10 @@ Labels must match matrix row labels exactly.</p>
 </tbody>
 </table>
 <h2 id="common-methods">Common Methods<a class="headerlink" href="#common-methods" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__line-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">Annotations</span><span class="o">.</span><span class="n">terms</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
-</span><span id="__line-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">Annotations</span><span class="o">.</span><span class="n">rebind</span><span class="p">(</span><span class="n">matrix</span><span class="p">:</span> <span class="n">Matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Annotations</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__line-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">Annotations</span><span class="o">.</span><span class="n">from_gmt</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">matrix</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">min_term_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">max_term_size</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Annotations</span>
+</span><span id="__line-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">Annotations</span><span class="o">.</span><span class="n">terms</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+</span><span id="__line-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">Annotations</span><span class="o">.</span><span class="n">rebind</span><span class="p">(</span><span class="n">matrix</span><span class="p">:</span> <span class="n">Matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Annotations</span>
+</span><span id="__line-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">Annotations</span><span class="o">.</span><span class="n">to_gmt</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -1249,12 +1284,20 @@ Labels must match matrix row labels exactly.</p>
 </thead>
 <tbody>
 <tr>
+<td><code>Annotations.from_gmt(path, matrix, ...)</code></td>
+<td>Builds an <code>Annotations</code> object from a GMT gene-set file.</td>
+</tr>
+<tr>
 <td><code>annotations.terms</code></td>
 <td>Returns retained annotation terms after overlap filtering.</td>
 </tr>
 <tr>
 <td><code>annotations.rebind(matrix)</code></td>
 <td>Returns a new <code>Annotations</code> object aligned to a new matrix label universe (useful for zoom and subset workflows).</td>
+</tr>
+<tr>
+<td><code>annotations.to_gmt(path)</code></td>
+<td>Writes the retained terms to a GMT file.</td>
 </tr>
 </tbody>
 </table>
@@ -1265,7 +1308,7 @@ Labels must match matrix row labels exactly.</p>
 <h2 id="rebind"><code>rebind</code><a class="headerlink" href="#rebind" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__line-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">Annotations</span><span class="o">.</span><span class="n">rebind</span><span class="p">(</span><span class="n">matrix</span><span class="p">:</span> <span class="n">Matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Annotations</span>
 </span></code></pre></div>
-<p>Returns a new <code>Annotations</code> object aligned to a new matrix label universe.</p>
+<p>Returns a new <code>Annotations</code> object aligned to a new matrix label universe. Rebinding starts from the currently visible terms and memberships, so repeated subsets preserve stepwise term selection. Original source memberships for those candidate terms remain available for enrichment with an explicit larger background. A term dropped from the visible mapping cannot become a candidate for a later rebind.</p>
 <table>
 <thead>
 <tr>
@@ -1284,27 +1327,89 @@ Labels must match matrix row labels exactly.</p>
 </tr>
 </tbody>
 </table>
+<h2 id="from_gmt"><code>from_gmt</code><a class="headerlink" href="#from_gmt" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__line-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">Annotations</span><span class="o">.</span><span class="n">from_gmt</span><span class="p">(</span>
+</span><span id="__line-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">,</span>
+</span><span id="__line-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">matrix</span><span class="p">:</span> <span class="n">Matrix</span><span class="p">,</span>
+</span><span id="__line-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__line-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">min_term_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+</span><span id="__line-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">max_term_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__line-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Annotations</span>
+</span></code></pre></div>
+<p>Builds an <code>Annotations</code> object from a GMT gene-set file, the format used by MSigDB and most enrichment tools. Each line holds a term name, a description, and the term's labels, separated by tabs. The description is ignored, and blank lines are skipped.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>path</code></td>
+<td><code>str | PathLike</code></td>
+<td>required</td>
+<td>Path to the GMT file.</td>
+</tr>
+<tr>
+<td><code>matrix</code></td>
+<td><code>Matrix</code></td>
+<td>required</td>
+<td>Provides the label universe.</td>
+</tr>
+<tr>
+<td><code>min_term_size</code></td>
+<td><code>int</code></td>
+<td><code>2</code></td>
+<td>Same as in <code>Annotations(...)</code>.</td>
+</tr>
+<tr>
+<td><code>max_term_size</code></td>
+<td><code>int | None</code></td>
+<td><code>None</code></td>
+<td>Same as in <code>Annotations(...)</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Raises <code>ValueError</code> for a line without a name, a description, and at least one label, for a repeated term name, and for a file with no terms.</p>
+<h2 id="to_gmt"><code>to_gmt</code><a class="headerlink" href="#to_gmt" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__line-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">Annotations</span><span class="o">.</span><span class="n">to_gmt</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</span></code></pre></div>
+<p>Writes the retained terms to a GMT file. Each description is <code>-</code>, and the labels of each term are sorted. Only labels present in the matrix are written. Raises <code>ValueError</code> if a term or label contains a tab or a line break, which GMT cannot hold.</p>
 <h2 id="example-go-biological-process">Example (GO Biological Process)<a class="headerlink" href="#example-go-biological-process" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__line-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-</span><span id="__line-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">himalayas</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotations</span>
-</span><span id="__line-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
-</span><span id="__line-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;data/go_bp_name_to_orfs.json&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
-</span><span id="__line-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">go_bp</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">fh</span><span class="p">)</span>
-</span><span id="__line-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
-</span><span id="__line-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">annotations</span> <span class="o">=</span> <span class="n">Annotations</span><span class="p">(</span><span class="n">go_bp</span><span class="p">,</span> <span class="n">matrix</span><span class="p">)</span>
+<p>Use the <a href="https://raw.githubusercontent.com/himalayas-base/himalayas-docs/v0.0.17/notebooks/data/go_bp_name_to_orfs.json">bundled BP mapping</a> with the matrix loaded in <a href="../2_matrix_input/#example">Matrix Input</a>. Run from <code>himalayas-docs/notebooks</code> so <code>data/</code> points to the bundled inputs.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__line-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+</span><span id="__line-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">himalayas</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotations</span>
+</span><span id="__line-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__line-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;data/go_bp_name_to_orfs.json&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+</span><span id="__line-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">go_bp</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">fh</span><span class="p">)</span>
+</span><span id="__line-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+</span><span id="__line-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">annotations</span> <span class="o">=</span> <span class="n">Annotations</span><span class="p">(</span><span class="n">go_bp</span><span class="p">,</span> <span class="n">matrix</span><span class="p">)</span>
 </span></code></pre></div>
 <h2 id="example-country-to-sectors">Example (Country to Sectors)<a class="headerlink" href="#example-country-to-sectors" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__line-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">country_to_sectors</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="__line-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="s2">&quot;Germany&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;DEU | Manufacturing&quot;</span><span class="p">,</span> <span class="s2">&quot;DEU | Transport&quot;</span><span class="p">],</span>
-</span><span id="__line-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="s2">&quot;Japan&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;JPN | Manufacturing&quot;</span><span class="p">,</span> <span class="s2">&quot;JPN | Finance&quot;</span><span class="p">],</span>
-</span><span id="__line-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">}</span>
-</span><span id="__line-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
-</span><span id="__line-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">annotations</span> <span class="o">=</span> <span class="n">Annotations</span><span class="p">(</span><span class="n">country_to_sectors</span><span class="p">,</span> <span class="n">matrix</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__line-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">country_to_sectors</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="__line-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="s2">&quot;Germany&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;DEU | Manufacturing&quot;</span><span class="p">,</span> <span class="s2">&quot;DEU | Transport&quot;</span><span class="p">],</span>
+</span><span id="__line-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="s2">&quot;Japan&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;JPN | Manufacturing&quot;</span><span class="p">,</span> <span class="s2">&quot;JPN | Finance&quot;</span><span class="p">],</span>
+</span><span id="__line-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">}</span>
+</span><span id="__line-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+</span><span id="__line-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">annotations</span> <span class="o">=</span> <span class="n">Annotations</span><span class="p">(</span><span class="n">country_to_sectors</span><span class="p">,</span> <span class="n">matrix</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="example-gmt-file">Example (GMT File)<a class="headerlink" href="#example-gmt-file" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__line-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">himalayas</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotations</span>
+</span><span id="__line-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__line-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">annotations</span> <span class="o">=</span> <span class="n">Annotations</span><span class="o">.</span><span class="n">from_gmt</span><span class="p">(</span><span class="s2">&quot;data/go_bp.gmt&quot;</span><span class="p">,</span> <span class="n">matrix</span><span class="p">)</span>
+</span><span id="__line-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+</span><span id="__line-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="c1"># Save the terms that remain after filtering to the matrix.</span>
+</span><span id="__line-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">annotations</span><span class="o">.</span><span class="n">to_gmt</span><span class="p">(</span><span class="s2">&quot;outputs/go_bp_in_matrix.gmt&quot;</span><span class="p">)</span>
 </span></code></pre></div>
 <h2 id="common-errors">Common Errors<a class="headerlink" href="#common-errors" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>Labels for term ... must be an iterable of labels</code> if a term maps to a string.</li>
 <li><code>No annotation terms overlap matrix labels</code> if none of the labels match the matrix.</li>
+<li><code>Line N: a GMT line needs a name, a description, and labels</code> if a GMT line is missing a field.</li>
+<li><code>Line N: duplicate term ...</code> if a GMT file repeats a term name.</li>
 </ul>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>

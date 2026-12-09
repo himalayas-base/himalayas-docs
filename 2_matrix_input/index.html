@@ -1156,7 +1156,7 @@
 </tbody>
 </table>
 <h2 id="expected-input-format">Expected Input Format<a class="headerlink" href="#expected-input-format" title="Permanent link">&para;</a></h2>
-<p>For standard usage, provide a numeric DataFrame with labeled rows. Row labels define the matrix label universe used downstream.</p>
+<p>For standard usage, provide a finite numeric DataFrame with labeled rows. Row labels define the matrix label universe used downstream.</p>
 <table>
 <thead>
 <tr>
@@ -1258,7 +1258,7 @@
 </tbody>
 </table>
 <h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h2>
-<p>Load a matrix from file and create a <code>Matrix</code> object.</p>
+<p>Load a matrix from file and create a <code>Matrix</code> object. The <a href="https://raw.githubusercontent.com/himalayas-base/himalayas-docs/v0.0.17/notebooks/data/gi_pcc_sampled.tsv">example yeast matrix</a> and matching <a href="https://raw.githubusercontent.com/himalayas-base/himalayas-docs/v0.0.17/notebooks/data/go_bp_name_to_orfs.json">GO BP annotations</a> are bundled in <code>himalayas-docs/notebooks/data</code>. Run this example from <code>himalayas-docs/notebooks</code>, or adjust the path to your copy of the files.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__line-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 </span><span id="__line-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">himalayas</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
 </span><span id="__line-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
@@ -1292,7 +1292,7 @@
 </span><span id="__line-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="n">labels</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">matrix_df</span><span class="o">.</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">matrix_df</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
 </span><span id="__line-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="n">DF</span> <span class="o">=</span> <span class="n">matrix_df</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">labels</span><span class="p">)</span>
 </span><span id="__line-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>
-</span><span id="__line-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="c1"># Choose how to handle missing row/col pairs for your data.</span>
+</span><span id="__line-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="c1"># Fill absent pairs with zero only when they represent zero in your data.</span>
 </span><span id="__line-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="n">DF</span> <span class="o">=</span> <span class="n">DF</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
 </span><span id="__line-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>
 </span><span id="__line-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="n">matrix</span> <span class="o">=</span> <span class="n">Matrix</span><span class="p">(</span><span class="n">DF</span><span class="p">)</span>
@@ -1302,10 +1302,11 @@
 <li><code>Matrix must have at least one row and one column</code> if the DataFrame is empty.</li>
 <li><code>Matrix labels must be unique</code> if the index has duplicates.</li>
 <li><code>Matrix values must be numeric</code> if any entries are non-numeric.</li>
+<li><code>Matrix values must be finite</code> if any entries are NaN or positive/negative infinity.</li>
 </ul>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Missing values should be handled before creating <code>Matrix</code>.</li>
+<li>Handle missing or infinite values before creating <code>Matrix</code>, using a method appropriate for your data. HiMaLAYAS does not impute values automatically.</li>
 <li>Matrix symmetry and normalization are user-defined; HiMaLAYAS does not enforce them.</li>
 </ul>
 
